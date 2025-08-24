@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KO Shop — Mobile Design Preview</title>
+  <style>
+    :root {
+      --accent: #000000;
+      --ink: #0a0a0a;
+      --deep: #0a0a0a;
+      --cream: #ffffff;
+      --hair: rgba(10,10,10,0.12);
+      --card: #ffffff;
+      --radius: 16px;
+      --pad: 16px;
+      --bg: #ffffff;
+    }
+    html, body { margin:0; padding:0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .topbar { position: sticky; top: 0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: #fff; border-bottom: 1px solid var(--hair); padding: 10px var(--pad); display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+    .brand { font-weight: 700; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px var(--pad); border-bottom: 1px solid var(--hair); }
+    .seg { display: inline-flex; background: #f7f7f7; border: 1px solid var(--hair); border-radius: 999px; padding: 3px; gap: 3px; }
+    .seg button { padding: 7px 10px; border-radius: 999px; background: transparent; border: 0; font-weight: 600; }
+    .seg button.active { background: var(--deep); color: #fff; }
+    .palette { display: flex; align-items: center; gap: 8px; }
+    .swatch { width: 18px; height: 18px; border-radius: 999px; border: 1px solid var(--hair); }
+    .section { padding: 14px var(--pad); }
+    .card { background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; }
+    .hero { position: relative; height: 180px; }
+    .hero .bg { position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.35)), radial-gradient(150% 110% at 50% 10%, #d2b48c, transparent 55%); }
+    .hero .inner { position:absolute; inset:0; padding: 16px; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; font-weight:700; padding: 10px 14px; border-radius: 12px; border:0; }
+    .btn-primary { background: var(--accent); color:#fff; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pimg { height: 190px; background: radial-gradient(120% 80% at 50% 0%, rgba(0,0,0,.08), transparent 60%), linear-gradient(135deg,#eee,#f8f8f8); }
+    .prow { display:flex; gap:12px; align-items:center; }
+    .pill { padding:6px 10px; border-radius:999px; border:1px solid var(--hair); font-size: 12px; }
+    .footer-pad { height: 88px; }
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--hair); background: var(--cream); padding: 10px var(--pad); display:flex; gap:10px; align-items:center; }
+    .qty { display:flex; align-items:center; border:1px solid var(--hair); border-radius:12px; }
+    .qty button { padding:8px 12px; background:transparent; border:0; }
+    .qty .v { padding:0 12px; }
+    .ribbon { display:inline-flex; align-items:center; gap:6px; font-size: 11px; padding: 3px 8px; border-radius:999px; background: rgba(249,168,37,0.12); color: var(--deep); }
+    .ribbon .dot { width:6px; height:6px; border-radius:999px; background: var(--accent); }
+    .row { display:flex; gap: 12px; align-items:center; }
+    .right { margin-left:auto; }
+    .muted { color: #6b7280; }
+    .serif { font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+    .h1 { font-size: 20px; font-weight: 700; }
+    .h2 { font-size: 16px; font-weight: 700; }
+    .tiny { font-size: 12px; }
+    details { border:1px solid var(--hair); border-radius: 14px; padding:10px; }
+    summary { cursor:pointer; font-weight:600; }
+    .chat { display:flex; flex-direction:column; gap:8px; }
+    .bubble { display:inline-block; padding:8px 12px; border-radius: 16px; background: rgba(249,168,37,0.12); }
+    .me { background: var(--deep); color:#fff; align-self:flex-end; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand" id="brand">KO Provisioners</div>
+      <div class="row tiny"><span class="muted">Mobile Preview</span></div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Variant">
+        <button id="bClassic" onclick="setVariant('classic')" role="tab" aria-selected="false">Classic</button>
+        <button id="bPremium" class="active" onclick="setVariant('premium')" role="tab" aria-selected="true">Premium Foodie</button>
+      </div>
+
+      <div id="palBlock" class="palette">
+        <span class="tiny muted">Palette:</span>
+        <button class="swatch" title="Cocoa" style="background:#2a2019" onclick="setPalette('cocoa')"></button>
+        <button class="swatch" title="Forest" style="background:#0f3b2e" onclick="setPalette('forest')"></button>
+        <button class="swatch" title="Merlot" style="background:#4a0f1f" onclick="setPalette('merlot')"></button>
+        <button class="swatch" title="Amber" style="background:#F9A825" onclick="setPalette('amber')"></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Screen">
+        <button id="tHome" class="active" onclick="show('home')" role="tab" aria-selected="true">Home</button>
+        <button id="tProduct" onclick="show('product')" role="tab" aria-selected="false">Product</button>
+        <button id="tCart" onclick="show('cart')" role="tab" aria-selected="false">Cart</button>
+        <button id="tChat" onclick="show('chat')" role="tab" aria-selected="false">Chat</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="section">
+      <div class="card hero">
+        <div class="bg"></div>
+        <div class="inner">
+          <div class="tiny" style="opacity:.9">Chef’s Table</div>
+          <div class="h1 serif">Aged Beef Jerky, Slow‑Dried to Perfection</div>
+          <div>Clean ingredients • Bold flavor • Tender chew</div>
+          <button class="btn btn-primary">Shop Featured</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row">
+          <div class="h2">Featured</div>
+          <a class="tiny right" href="#all">View all</a>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="pimg"></div>
+            <div style="padding:12px">
+              <div class="tiny muted">Grass‑fed</div>
+              <div class="h2">Signature Jerky</div>
+              <div class="tiny">$12.99</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="pimg"></div>
+            <div style="padding:12px">
+              <div class="tiny muted">Spicy</div>
+              <div class="h2">KO Chili Jerky</div>
+              <div class="tiny">$13.99</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="pimg"></div>
+            <div style="padding:12px">
+              <div class="tiny muted">Small batch</div>
+              <div class="h2">Honey Soy Reserve</div>
+              <div class="tiny">$12.49</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="pimg"></div>
+            <div style="padding:12px">
+              <div class="tiny muted">New</div>
+              <div class="h2">Garlic Pepper</div>
+              <div class="tiny">$12.99</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="card" style="padding:12px">
+          <div class="tiny muted">Provenance</div>
+          <div>Grass‑fed beef • Natural smoke • No artificial preservatives</div>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="pill">Grass‑fed</span>
+            <span class="pill">Low Sugar</span>
+            <span class="pill">NZ Made</span>
+            <span class="pill">Gluten Free</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT -->
+    <div id="product" class="section hidden">
+      <div class="card">
+        <div class="pimg"></div>
+        <div style="padding:12px">
+          <div class="row">
+            <div class="h2 serif">Chili Reserve Jerky</div>
+            <div class="right">$13.99</div>
+          </div>
+          <div class="tiny muted">⭐⭐⭐⭐☆ (123 reviews)</div>
+          <div style="height:8px"></div>
+          <div class="tiny" style="font-weight:600">Flavor</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button class="pill">Original</button>
+            <button class="pill" style="background:var(--deep); color:#fff">Chili</button>
+            <button class="pill">Garlic</button>
+          </div>
+          <div style="height:8px"></div>
+          <div class="tiny" style="font-weight:600">Size</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button class="pill">60g</button>
+            <button class="pill" style="background:var(--deep); color:#fff">90g</button>
+            <button class="pill">150g</button>
+          </div>
+          <div style="height:10px"></div>
+          <details>
+            <summary>Tasting Notes</summary>
+            <div class="tiny">Smoky front with slow chili bloom, balanced sweetness.</div>
+          </details>
+          <div style="height:8px"></div>
+          <details>
+            <summary>Nutrition</summary>
+            <div class="tiny">Protein 12g · Sugar 4g · 95 kcal per 30g</div>
+          </details>
+        </div>
+      </div>
+      <div class="footer-pad"></div>
+      <div class="sticky">
+        <div class="qty">
+          <button onclick="chgQty(-1)">–</button>
+          <div class="v" id="qty">1</div>
+          <button onclick="chgQty(1)">+</button>
+        </div>
+        <button class="btn btn-primary" style="flex:1">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div id="cart" class="section hidden">
+      <div class="card" style="padding:12px">
+        <div class="row">
+          <div class="h2 serif">Your Basket</div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="row" style="align-items:center">
+          <div class="pimg" style="width:64px; height:64px; border-radius:12px"></div>
+          <div style="flex:1">
+            <div class="tiny" style="font-weight:700">Chili Reserve Jerky</div>
+            <div class="tiny muted">Chili · 90g</div>
+            <div class="tiny" style="margin-top:4px">$13.99</div>
+          </div>
+          <div class="qty">
+            <button onclick="/*noop*/">-</button>
+            <div class="v">2</div>
+            <button onclick="/*noop*/">+</button>
+          </div>
+          <button class="tiny right" style="text-decoration:underline">Remove</button>
+        </div>
+        <div style="height:12px"></div>
+        <div class="card" style="padding:12px">
+          <div class="row tiny"><span>Subtotal</span><span class="right">$27.98</span></div>
+          <div class="row tiny"><span>Shipping</span><span class="right">Calculated at checkout</span></div>
+          <div class="row tiny"><span>GST (15%)</span><span class="right">$3.50</span></div>
+          <div style="height:8px"></div>
+          <div style="border-top:1px solid var(--hair)"></div>
+          <div style="height:8px"></div>
+          <div class="row" style="font-weight:700"><span>Total</span><span class="right">$31.48</span></div>
+        </div>
+        <div style="height:10px"></div>
+        <button class="btn btn-primary" style="width:100%">Checkout</button>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat" class="section hidden">
+      <div class="card" style="padding:12px">
+        <div class="h2">Support</div>
+        <div style="height:6px"></div>
+        <div class="chat">
+          <div class="bubble">Hi! I can help with orders, shipping, and product advice.</div>
+          <div class="bubble me">Where is my order #1234?</div>
+          <div class="bubble">For security, what’s your shipping postal code or last 4 of phone?</div>
+          <div class="bubble me">6011</div>
+          <div class="bubble">Thanks! Your order is on the way — tracking: 1Z999…</div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="row">
+          <input placeholder="Type a message…" style="flex:1; border:1px solid var(--hair); border-radius:12px; padding:10px; font-size:14px" />
+          <button class="btn btn-primary">Send</button>
+        </div>
+        <div style="height:8px"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <span class="pill tiny">Where is my order?</span>
+          <span class="pill tiny">Shipping times</span>
+          <span class="pill tiny">Return policy</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let variant = 'premium';
+    let qty = 1;
+
+    function setVariant(v) {
+      variant = v;
+      document.getElementById('bClassic').classList.toggle('active', v==='classic');
+      document.getElementById('bPremium').classList.toggle('active', v!=='classic');
+      document.getElementById('brand').textContent = v==='classic' ? 'KO Shop' : 'KO Provisioners';
+      document.getElementById('palBlock').classList.toggle('hidden', v==='classic');
+      if (v==='classic') {
+        setCSS({ accent:'#000000', ink:'#0a0a0a', deep:'#0a0a0a', cream:'#ffffff' });
+      } else {
+        setPalette('amber'); // default to Amber for your review
+      }
+    }
+
+    function setCSS(vars) {
+      for (const k in vars) document.documentElement.style.setProperty('--'+k, vars[k]);
+      document.documentElement.style.setProperty('--hair', 'rgba(0,0,0,0.12)');
+      document.documentElement.style.setProperty('--card', '#ffffff');
+      document.documentElement.style.setProperty('--bg', '#ffffff');
+    }
+
+    function setPalette(name) {
+      const maps = {
+        cocoa:  { accent:'#b08968', ink:'#0f1a14', cream:'#faf7f2', deep:'#2a2019' },
+        forest: { accent:'#bfa26a', ink:'#0b1f1a', cream:'#f7f4ea', deep:'#0f3b2e' },
+        merlot: { accent:'#c49a6c', ink:'#1a0f12', cream:'#fbf7f2', deep:'#4a0f1f' },
+        amber:  { accent:'#F9A825', ink:'#1a1206', cream:'#FFF9F0', deep:'#5a3d00' }
+      };
+      setCSS(maps[name] || maps.amber);
+    }
+
+    function show(id) {
+      for (const k of ['home','product','cart','chat']) {
+        document.getElementById(k).classList.toggle('hidden', k!==id);
+        document.getElementById('t'+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle('active', k===id);
+      }
+    }
+
+    function chgQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qty').textContent = qty;
+    }
+
+    // init
+    setVariant('premium');
+    show('home');
+  </script>
+</body>
+</html>
